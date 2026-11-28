@@ -63,7 +63,14 @@ for i in $(yq '.grub2.entries | keys | .[]' <"$iso_config_file"); do
     { grub_cfg+=$'\n'"$(</dev/stdin)"; } <<EOF
 menuentry '$entry_name' {
   linux $entry_linux
+EOF
+    if [[ $entry_initrd != "null" ]]; then
+      { grub_cfg+=$'\n'"$(</dev/stdin)"; } <<EOF
   initrd $entry_initrd
+EOF
+    fi
+
+    { grub_cfg+=$'\n'"$(</dev/stdin)"; } <<EOF
 }
 EOF
 done
